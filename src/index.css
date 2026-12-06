@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Kantumruy Pro", system-ui, -apple-system, sans-serif;
+    --font-serif: "Noto Serif Khmer", Georgia, serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #FBF9F5;
+    color: #1C1917;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  html.dark body {
+    background-color: #141311;
+    color: #F5F2EB;
+  }
+}
+
+.font-khmer-sans {
+  font-family: "Kantumruy Pro", system-ui, sans-serif;
+}
+
+.font-khmer-serif {
+  font-family: "Noto Serif Khmer", Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom accessible range slider styling */
+input[type="range"].speed-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+input[type="range"].speed-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #1E3A8A;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(28, 25, 23, 0.25);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark input[type="range"].speed-slider::-webkit-slider-thumb {
+  background: #60A5FA;
+  border: 3px solid #1E1C19;
+}
+
+input[type="range"].speed-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].speed-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #1E3A8A;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(28, 25, 23, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
